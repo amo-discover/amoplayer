@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Amo Player</title>
+  <link rel="stylesheet" href="css/base.css?v=c0d0480fc0">
+  <link rel="stylesheet" href="css/home.css?v=c0d0480fc0">
+  <link rel="stylesheet" href="css/player.css?v=c0d0480fc0">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11.3-7.4c.6-.4.6-1.2 0-1.6L8.6 3.8C7.9 3.3 7 3.8 7 4.6z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="4" width="4" height="16" rx="1.2"/><rect fill="currentColor" x="14" y="4" width="4" height="16" rx="1.2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 12h18M3 7.5h4M3 16.5h4M17 7.5h4M17 16.5h4"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/><path d="M6 16h.01M10 16h.01"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+  <symbol id="i-subs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 15h4M14 15h3M7 11h2M12 11h5"/></symbol>
+  <symbol id="i-picture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-amo" viewBox="0 0 1254 1254"><path class="logo-a" d="M603 67C560 68 526 91 500 136L32 1054C16 1085 19 1116 34 1141C52 1172 84 1187 125 1188H215C250 1188 276 1170 291 1139L493 731C499 719 501 710 501 697V510C501 491 512 479 528 476C540 474 549 478 561 485L789 620C800 627 805 638 805 652V784C805 798 799 808 783 820L966 1147C982 1174 1009 1187 1042 1187H1155C1191 1187 1217 1169 1226 1139C1232 1120 1229 1100 1219 1081L752 137C729 91 696 70 660 68C640 67 622 67 603 67Z"/><path class="logo-ribbon" d="M805 657V787C805 798 801 806 792 812L307 1103L416 886L788 675C798 669 805 663 805 657Z"/></symbol>
+</svg>
+
+<!-- Home: one field (video link or web address), three actions, recent items. -->
+<section class="screen home" id="home">
+  <div class="home__column">
+    <div class="brand">
+      <svg class="brand__mark"><use xlink:href="#i-amo"></use></svg>
+      <div class="brand__text">
+        <div class="brand__name">Amo<span>Player</span></div>
+        <div class="brand__tagline" data-i18n="tagline"></div>
+      </div>
+    </div>
+    <label class="field__label" for="url" data-i18n="label"></label>
+    <input class="field__input focusable" id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://">
+    <div class="field__error" id="url-error" role="alert"></div>
+    <div class="field__help" data-i18n="help"></div>
+    <div class="home__actions">
+      <button class="btn btn--primary focusable" id="act-play" type="button"><svg><use xlink:href="#i-play"></use></svg><span data-i18n="play"></span></button>
+      <button class="btn focusable" id="act-web" type="button"><svg><use xlink:href="#i-globe"></use></svg><span data-i18n="web"></span></button>
+      <button class="btn focusable" id="act-file" type="button"><svg><use xlink:href="#i-folder"></use></svg><span data-i18n="file"></span></button>
+    </div>
+    <div class="start-row">
+      <span class="start-row__label" data-i18n="startup"></span>
+      <span class="switch focusable" id="act-start" role="switch" aria-checked="false"></span>
+    </div>
+    <div id="recent-block" class="hidden">
+      <div class="section-title"><span data-i18n="recent"></span><button class="btn btn--ghost focusable" id="act-clear" type="button" data-i18n="clear"></button></div>
+      <ul class="rows home__recent" id="recent" data-scroll="1"></ul>
+    </div>
+    <div class="home__footer"><span data-i18n="privacy"></span> <span id="version"></span></div>
+  </div>
+</section>
+
+<!-- File chooser: drives, folders and video files. -->
+<section class="screen files" id="files">
+  <div class="files__column">
+    <div class="files__title" data-i18n="files"></div>
+    <div class="files__path" id="files-path"></div>
+    <ul class="rows files__list" id="files-list" data-scroll="1"></ul>
+  </div>
+</section>
+
+<!-- Player. -->
+<section class="screen player is-paused" id="player">
+  <video class="player__video" id="video" preload="auto"></video>
+  <div class="player__top"><div class="player__title" id="p-title"></div><div class="player__subtitle" id="p-sub"></div></div>
+  <div class="player__panel">
+    <div class="player__times"><span id="p-now">0:00</span><span class="player__time-end" id="p-end">0:00</span></div>
+    <div class="timeline focusable" id="p-timeline">
+      <div class="timeline__buffer" id="p-buffer"></div>
+      <div class="timeline__position" id="p-position"><div class="timeline__knob"></div></div>
+      <div class="timeline__preview hidden" id="p-preview"></div>
+    </div>
+    <div class="player__controls">
+      <div class="player__center"><div class="pbtn pbtn--play focusable" id="p-play"><svg class="icon-play"><use xlink:href="#i-play"></use></svg><svg class="icon-pause"><use xlink:href="#i-pause"></use></svg></div></div>
+      <div class="player__right">
+        <div class="pgroup"><div class="pbtn pbtn--text focusable" id="p-quality"></div></div>
+        <div class="pgroup"><div class="pbtn focusable hidden" id="p-audio"><svg><use xlink:href="#i-audio"></use></svg></div><div class="pbtn focusable hidden" id="p-subs"><svg><use xlink:href="#i-subs"></use></svg></div><div class="pbtn focusable" id="p-picture"><svg><use xlink:href="#i-picture"></use></svg></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="amo-loader hidden" id="p-loader"><span class="amo-loader__ring"></span><svg class="amo-loader__mark"><use xlink:href="#i-amo"></use></svg></div>
+  <div class="player__error hidden" id="p-error">
+    <div class="player__error-icon"><svg><use xlink:href="#i-alert"></use></svg></div>
+    <div class="player__error-text" id="p-error-text"></div>
+    <button class="btn focusable" id="p-error-back" type="button" data-i18n="back"></button>
+  </div>
+  <div class="sheet hidden" id="sheet"><div class="sheet__title" id="sheet-title"></div><div class="sheet__rows" id="sheet-rows" data-scroll="1"></div></div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="vendor/hls.js?v=c0d0480fc0"></script>
+<script src="js/util.js?v=c0d0480fc0"></script>
+<script src="js/i18n.js?v=c0d0480fc0"></script>
+<script src="js/i18n/en.js?v=c0d0480fc0"></script>
+<script src="js/i18n/ru.js?v=c0d0480fc0"></script>
+<script src="js/i18n/uk.js?v=c0d0480fc0"></script>
+<script src="js/i18n/be.js?v=c0d0480fc0"></script>
+<script src="js/i18n/bg.js?v=c0d0480fc0"></script>
+<script src="js/i18n/cs.js?v=c0d0480fc0"></script>
+<script src="js/i18n/pl.js?v=c0d0480fc0"></script>
+<script src="js/i18n/ro.js?v=c0d0480fc0"></script>
+<script src="js/i18n/fr.js?v=c0d0480fc0"></script>
+<script src="js/i18n/it.js?v=c0d0480fc0"></script>
+<script src="js/i18n/es.js?v=c0d0480fc0"></script>
+<script src="js/i18n/pt.js?v=c0d0480fc0"></script>
+<script src="js/i18n/he.js?v=c0d0480fc0"></script>
+<script src="js/i18n/zh.js?v=c0d0480fc0"></script>
+<script src="js/platform.js?v=c0d0480fc0"></script>
+<script src="js/nav.js?v=c0d0480fc0"></script>
+<script src="js/player/engine.js?v=c0d0480fc0"></script>
+<script src="js/player/sheet.js?v=c0d0480fc0"></script>
+<script src="js/player/player.js?v=c0d0480fc0"></script>
+<script src="js/files.js?v=c0d0480fc0"></script>
+<script src="js/home.js?v=c0d0480fc0"></script>
+<script src="js/dialog.js?v=c0d0480fc0"></script>
+<script src="js/app.js?v=c0d0480fc0"></script>
+</body>
+</html>

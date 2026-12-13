@@ -1,0 +1,113 @@
+/* Amo Player store edition: base layer (DESIGN.md: OLED black, one Coral accent,
+   white TV focus, Manrope). Plain values on purpose: no CSS variables, no flex gap,
+   no inset, so every TV engine since Chromium 38 draws it the same. */
+@font-face {
+  font-family: 'Manrope';
+  src: url('../fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../fonts/manrope-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../fonts/manrope-cyrillic-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* 1920x1080 TV = 16px; 1280x720 = 10.7px, so every size below is in rem. */
+html { font-size: 0.8333vw; }
+@media (max-width: 900px) { html { font-size: 14px; } }
+
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+  background: #000; color: #F7F7F8;
+  font-family: Manrope, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 400; -webkit-font-smoothing: antialiased; cursor: default;
+}
+body.is-pointer-hidden { cursor: none; }
+* { box-sizing: border-box; }
+button, input { font-family: inherit; }
+svg { display: block; }
+
+.screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; }
+.screen.is-active { display: block; }
+.hidden { display: none !important; }
+
+/* Buttons (DESIGN.md 21-24): 10px radius, primary Coral, secondary white 0.09. */
+.btn {
+  display: inline-block; vertical-align: middle; height: 3.5rem; padding: 0 1.75rem;
+  border: 1px solid rgba(255,255,255,.08); border-radius: 0.625rem;
+  background: rgba(255,255,255,.09); color: #F7F7F8;
+  font-size: 1.25rem; font-weight: 550; line-height: 3.375rem; white-space: nowrap;
+  -webkit-transition: background-color .15s, color .15s, -webkit-transform .15s; transition: background-color .15s, color .15s, transform .15s;
+}
+.btn + .btn { margin-left: 1rem; }
+.btn svg { display: inline-block; vertical-align: middle; width: 1.5rem; height: 1.5rem; margin: -0.2rem 0.6rem 0 -0.25rem; }
+.btn--primary { background: #FF385D; border-color: #FF385D; color: #fff; }
+.btn--ghost { background: transparent; border-color: transparent; }
+
+/* TV focus is white (DESIGN.md 70, 107): a white plate with black text, scale 1.04. */
+.focusable { outline: none; }
+.focusable.is-focused { -webkit-transform: scale(1.04); transform: scale(1.04); }
+.btn.is-focused { background: #F7F7F8; border-color: #F7F7F8; color: #000; }
+.btn--primary.is-focused { background: #fff; border-color: #fff; color: #000; box-shadow: 0 0 0 0.2rem rgba(255,56,93,.45); }
+
+/* Text field (DESIGN.md 47): 48px tall on desktop, rem here; Coral focus ring. */
+.field__label { display: block; font-size: 1.125rem; font-weight: 500; color: rgba(247,247,248,.72); margin-bottom: 0.625rem; }
+.field__input {
+  display: block; width: 100%; height: 4.25rem; padding: 0 1.5rem;
+  background: #0D0D0F; border: 1px solid rgba(255,255,255,.09); border-radius: 0.625rem;
+  color: #F7F7F8; font-size: 1.5rem; font-weight: 450; outline: none;
+}
+.field__input::-webkit-input-placeholder { color: rgba(247,247,248,.32); }
+.field__input.is-focused, .field__input:focus { border-color: rgba(255,56,93,.72); box-shadow: 0 0 0 0.25rem rgba(255,56,93,.18); -webkit-transform: none; transform: none; }
+.field__help { font-size: 1.25rem; line-height: 1.5; color: rgba(247,247,248,.5); margin-top: 0.75rem; }
+.field__error { font-size: 1rem; color: #FF6B81; margin-top: 0.75rem; min-height: 1.5rem; }
+
+/* Toast (DESIGN.md 51): small, bottom center, 4 s. */
+.toast {
+  position: fixed; left: 50%; bottom: 3rem; z-index: 50; max-width: 40rem;
+  padding: 1rem 1.5rem; border-radius: 0.75rem; background: #1A1A1D; border: 1px solid rgba(255,255,255,.1);
+  font-size: 1.25rem; line-height: 1.4; -webkit-transform: translate(-50%, 1rem); transform: translate(-50%, 1rem);
+  opacity: 0; -webkit-transition: opacity .2s, -webkit-transform .2s; transition: opacity .2s, transform .2s; pointer-events: none;
+}
+.toast.is-visible { opacity: 1; -webkit-transform: translate(-50%, 0); transform: translate(-50%, 0); }
+
+/* Exit confirmation: a dim veil and one centred card (the toast's surface), buttons side by side. */
+.dialog-veil { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(0,0,0,.72); }
+.dialog {
+  position: absolute; top: 50%; left: 50%; width: 40rem; margin-left: -20rem; padding: 2.5rem 2.5rem 2.25rem;
+  border-radius: 0.75rem; background: #1A1A1D; border: 1px solid rgba(255,255,255,.1); text-align: center;
+  -webkit-transform: translateY(-50%); transform: translateY(-50%);
+}
+.dialog__title { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 2rem; }
+.dialog__actions .btn { min-width: 11rem; }
+html[dir='rtl'] .dialog__actions .btn + .btn { margin: 0 1rem 0 0; }
+
+/* Main loader (DESIGN.md 53): 108px ring, 56px A mark at 26px, Coral tip. */
+.amo-loader { position: absolute; top: 50%; left: 50%; width: 108px; height: 108px; margin: -54px 0 0 -54px; z-index: 5; }
+.amo-loader__ring {
+  position: absolute; top: 0; left: 0; width: 108px; height: 108px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.12); border-top-color: #FF385D;
+  -webkit-animation: amo-spin .9s linear infinite; animation: amo-spin .9s linear infinite;
+}
+.amo-loader__mark { position: absolute; top: 26px; left: 26px; width: 56px; height: 56px; }
+@-webkit-keyframes amo-spin { to { -webkit-transform: rotate(360deg); } }
+@keyframes amo-spin { to { transform: rotate(360deg); } }
+
+.logo-a { fill: #fff; }
+.logo-ribbon { fill: #FF385D; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .toast, .focusable { -webkit-transition: none; transition: none; }
+  .focusable.is-focused { -webkit-transform: none; transform: none; }
+}
