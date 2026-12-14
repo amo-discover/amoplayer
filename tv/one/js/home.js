@@ -112,7 +112,8 @@
 
   H.boot = function () {
     var last = U.store.get('lastWeb', ''), left = false;
-    try { left = window.sessionStorage.getItem('amo.left') === '1'; } catch (e) { /* ignore */ }
+    /* Coming Back from the web app stays here; a TV that starts the app again in the same tab goes on. */
+    try { left = window.sessionStorage.getItem('amo.left') === '1' && window.performance.navigation.type === 2; } catch (e) { /* ignore */ }
     var u = U.parseUrl(last);
     if (!startOn() || !u || left) return;
     var banner = U.el('div', 'start-banner'), stay = U.el('button', 'btn focusable', t('stay'));
